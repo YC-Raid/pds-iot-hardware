@@ -94,7 +94,6 @@ def create_payload(temp, hum, pres, gas_val, accel, gyro, pm1, pm25, pm10):
     return json.dumps(payload)  # Convert the dictionary to a JSON string
     
 # ===== ThingSpeak =====
-
 def publish_to_thingspeak(temp, hum, pres, gas_val, accel, gyro, pm25, pm10):
     data = {
         "api_key": THINGSPEAK_WRITE_KEY,
