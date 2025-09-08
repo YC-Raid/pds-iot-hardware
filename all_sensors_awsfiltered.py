@@ -125,7 +125,7 @@ def create_payload(temp, hum, pres, gas_val, accel, gyro, pm1, pm25, pm10):
     utc_iso, local_time, local_date = get_timestamps()
     
     payload = {
-        "utc_timestamp": utc_iso,
+        "UTC Timestamp": utc_iso,
         "Local Date (SG)": local_date,
         "Local Time (SG)": local_time,
         "Temperature": round(float(temp), 2),
