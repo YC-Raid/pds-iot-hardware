@@ -1,1 +1,1 @@
-Currrent file to use: aws_sensors_final.py
+Currrent file to use: all_sensors_awsfinal.py
