@@ -1,4 +1,3 @@
-
 # ===== Imports =====
 import time
 import board
@@ -13,9 +12,9 @@ import json
 import paho.mqtt.client as mqtt
 import datetime
 import pytz
-import csv   # <--- ADDED for USB
-import os    # <--- ADDED for USB
-from gpiozero import LED, Button # <--- ADDED for Hardware
+import csv
+import os 
+from gpiozero import LED, Button 
 
 # ===== CONFIGURATION =====
 # HARDWARE PINS
@@ -23,7 +22,7 @@ LED_PIN = 27           # Physical Pin 13
 REED_PIN = 17          # Physical Pin 11
 
 # USB CONFIGURATION
-# Run 'ls /media/yc/' to find your specific USB name
+# Run 'ls /media/yc/' to find specific USB name
 USB_MOUNT_POINT = "/media/yc/SENSORDATA" 
 USB_LOG_FILE = os.path.join(USB_MOUNT_POINT, "sensor_log.csv")
 
@@ -108,7 +107,7 @@ def on_magnet_open():
 reed_switch.when_pressed = on_magnet_close
 reed_switch.when_released = on_magnet_open
 
-# ===== PMS7003 CLASS (Robust) =====
+# ===== PMS7003 CLASS =====
 class PMS7003:
     HEADER_HIGH = 0x42
     HEADER_LOW = 0x4D
@@ -180,8 +179,8 @@ def create_payload(temp, hum, pres, gas_val, accel, gyro, pm1, pm25, pm10):
         "UTC Timestamp": utc_iso,
         "Local Date (SG)": local_date,
         "Local Time (SG)": local_time,
-        "Temperature": round(float(temp), 2),  # Capital T preserved
-        "humidity": round(float(hum), 2),      # Lowercase h preserved
+        "Temperature": round(float(temp), 2),  
+        "humidity": round(float(hum), 2),      
         "pressure": round(float(pres), 2),
         "gas": round(float(gas_val), 2),
         "acceleration": {
@@ -235,13 +234,12 @@ try:
         gyro_data = mpu.get_gyro_data()
         
         # === CALIBRATION FIX (Applied Here) ===
-        # 1. Fix Gyro Drift (Subtracting the offsets you found)
+        # 1. Fix Gyro Drift (Subtracting the offsets found)
         gyro_data['x'] -= 15.11
         gyro_data['y'] -= 0.80
-        gyro_data['z'] -= -2.68  # Subtracting a negative = Adding
+        gyro_data['z'] -= -2.68  
 
         # 2. Fix Accel Tilt (Force Y and Z to 0, keep X as Gravity)
-        # We DO NOT correct X because 9.95 is real gravity.
         accel_data['y'] -= -0.88
         accel_data['z'] -= 1.35
         # ======================================
@@ -259,7 +257,7 @@ try:
         # === Timestamps ===
         utc_iso, local_time, local_date = get_timestamps()
 
-        # === CLI Output (Original Format) ===
+        # === CLI Output ===
         print("===== SENSOR READINGS =====")
         print(f"UTC Timestamp: {utc_iso}")
         print(f"Local Date (SG): {local_date}")
