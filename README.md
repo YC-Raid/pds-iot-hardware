@@ -1,1 +1,1 @@
-Currrent file to use: all_sensors_awsfinal.py
+Currrent file to use: all_sensors_finalv6.py
